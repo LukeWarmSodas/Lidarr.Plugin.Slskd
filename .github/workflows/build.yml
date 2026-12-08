@@ -24,15 +24,15 @@ env:
   # Disable sending usage data to Microsoft
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   PLUGIN_NAME: Lidarr.Plugin.Slskd
-  PLUGIN_VERSION: 1.1.7.0
-  MINIMUM_LIDARR_VERSION: 3.1.5.5066
-  DOTNET_VERSION: 8.0.421
+  PLUGIN_VERSION: 1.1.8.0
+  MINIMUM_LIDARR_VERSION: 4.0.0.5260
+  DOTNET_VERSION: 10.0.404
 
 jobs:
   build:
     strategy:
       matrix:
-        framework: [ net8.0 ]
+        framework: [ net10.0 ]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -58,7 +58,7 @@ jobs:
           sed -i'' -e "s/<AssemblyVersion>[0-9.*]\+<\/AssemblyVersion>/<AssemblyVersion>$MINIMUM_LIDARR_VERSION<\/AssemblyVersion>/g" src/Lidarr/src/Directory.Build.props
       - name: Build
         run: dotnet publish src/*.sln -c Release -f ${{ matrix.framework }} -p:NuGetAudit=false
-      - name: Upload net core
+      - name: Upload net 10
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.framework }}
@@ -77,10 +77,10 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Download Artifact (net8.0)
+      - name: Download Artifact (net10.0)
         uses: actions/download-artifact@v8
         with:
-          name: net8.0
+          name: net10.0
       - name: Compose release notes
         run: |
           previous=$(git for-each-ref --sort=-v:refname --count=1 --format='%(refname:short)' 'refs/tags/v*')
@@ -88,7 +88,7 @@ jobs:
             echo "Adds Slskd (Soulseek) to Lidarr as both an indexer and a download client. Both have"
             echo "to be added in Lidarr; see the [readme](https://github.com/${{ github.repository }}#readme) for setup."
             echo
-            echo "Requires Lidarr \`nightly\` and slskd 0.26.0 or newer."
+            echo "Requires Lidarr ${{ env.MINIMUM_LIDARR_VERSION }} or newer with .NET 10 plugin support, and slskd 0.26.0 or newer."
             echo
             # Parsed out of this body by Lidarr's PluginService to decide whether the release may
             # be offered, so the wording of this line is load bearing.
@@ -158,4 +158,4 @@ jobs:
             --notes-file release-notes.md \
             --draft \
             --prerelease \
-            "$PLUGIN_NAME.net8.0.zip"
+            "$PLUGIN_NAME.net10.0.zip"

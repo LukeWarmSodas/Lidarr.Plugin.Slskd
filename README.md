@@ -10,7 +10,7 @@ other does nothing.
 
 | | Version | Why |
 |---|---|---|
-| Lidarr | `nightly`, 3.1.5.5066 or newer | Plugin support is not in the stable channel. Use `lscr.io/linuxserver/lidarr:nightly`. From plugin 1.1.5.0, older builds cannot load it. |
+| Lidarr | `4.0.0.5260` or newer with .NET 10 plugin support | Plugin support is required. For the compatible fork build, use [LukeWarmSodas/Lidarr](https://github.com/LukeWarmSodas/Lidarr). |
 | slskd | 0.26.0 or newer | Both the indexer and the download client refuse to start on anything older — see [slskd version](#slskd-version). |
 
 A working slskd instance with a Soulseek account already configured, and an slskd **API key** with
@@ -25,7 +25,7 @@ authentication enabled either way.
 ## Installation
 
 1. In Lidarr, go to **System > Plugins**.
-2. Paste `https://github.com/allquiet-hub/Lidarr.Plugin.Slskd` into the GitHub URL field and press
+2. Paste `https://github.com/LukeWarmSodas/Lidarr.Plugin.Slskd` into the GitHub URL field and press
    **Install**.
 3. Restart Lidarr when prompted.
 
